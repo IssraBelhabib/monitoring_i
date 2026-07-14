@@ -1,0 +1,3 @@
+ID;title;description;severity;status;source;byNowTicketId;createdAt;resolvedAt;createdBy;assignedTo;assignedAt;message_ID;interface_ID;channel_ID;certificate_ID
+55555555-5555-5555-5555-555555555501;Échec sync HR Employee;Timeout REST sur canal REST_Sender_SF lors de la récupération des employés;HIGH;OPEN;AUTO;;2026-07-13T09:15:00Z;;SYSTEM;;;33333333-3333-3333-3333-333333333302;;22222222-2222-2222-2222-222222222205;
+55555555-5555-5555-5555-555555555502;Certificat tax.gov expire dans 7 jours;Le certificat po_ssl_tax_gov expire le 2026-07-20 — risque de coupure interface Invoice SOAP;MEDIUM;OPEN;AUTO;;2026-07-13T08:00:00Z;;SYSTEM;;;22222222-2222-2222-2222-222222222204;44444444-4444-4444-4444-444444444401

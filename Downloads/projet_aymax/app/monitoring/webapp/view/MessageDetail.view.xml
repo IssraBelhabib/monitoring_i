@@ -1,0 +1,129 @@
+<mvc:View
+  controllerName="po.monitoring.controller.MessageDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    id="messageDetailPage"
+    title="{i18n>messageDetailTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busy="{view>/busy}">
+    <headerContent>
+      <Button
+        text="{i18n>reportIncident}"
+        icon="sap-icon://alert"
+        type="Transparent"
+        visible="{view>/canReportIncident}"
+        press=".onReportIncident"
+        class="sapUiTinyMarginEnd"/>
+      <Button
+        text="{i18n>requestAI}"
+        icon="sap-icon://ai"
+        type="Emphasized"
+        visible="{view>/canRequestAI}"
+        press=".onRequestAI"
+        enabled="{= !${view>/aiLoading} }"/>
+    </headerContent>
+    <content>
+      <ObjectHeader
+        title="{messageId}"
+        number="{path: 'status', formatter: '.formatter.formatStatusLabel'}"
+        numberState="{path: 'status', formatter: '.formatter.statusState'}">
+        <attributes>
+          <ObjectAttribute title="{i18n>colSender}" text="{senderComponent} ({senderParty})"/>
+          <ObjectAttribute title="{i18n>colReceiver}" text="{receiverComponent} ({receiverParty})"/>
+          <ObjectAttribute title="{i18n>colStarted}" text="{path: 'startedAt', formatter: '.formatter.formatDate'}"/>
+          <ObjectAttribute title="{i18n>colDuration}" text="{durationMs} ms"/>
+          <ObjectAttribute title="{i18n>colError}" text="{errorText}" visible="{= !!${errorText} }"/>
+        </attributes>
+      </ObjectHeader>
+
+      <Panel
+        headerText="{i18n>aiSuggestionTitle}"
+        visible="{view>/showAI}"
+        class="sapUiSmallMargin poAiPanel">
+        <content>
+          <VBox class="sapUiSmallMargin">
+            <HBox alignItems="Center" class="sapUiTinyMarginBottom">
+              <core:Icon src="sap-icon://lightbulb" color="#f0ab00" class="sapUiTinyMarginEnd"/>
+              <ObjectStatus
+                text="{view>/ai/confidence}"
+                state="Success"/>
+              <Text text=" — {view>/ai/model}" class="sapUiTinyMarginBegin"/>
+              <ObjectStatus
+                text="{view>/ai/similarLabel}"
+                state="Information"
+                visible="{view>/ai/similarFound}"
+                class="sapUiSmallMarginBegin"/>
+            </HBox>
+            <Text text="{view>/ai/solution}" wrapping="true"/>
+            <HBox class="sapUiSmallMarginTop">
+              <Button
+                text="{i18n>acceptSuggestion}"
+                type="Emphasized"
+                press=".onAcceptAI"
+                enabled="{= !${view>/ai/accepted} }"/>
+              <Button
+                text="{i18n>viewIncident}"
+                press=".onGoToIncident"
+                visible="{= !!${view>/ai/incidentId} }"
+                class="sapUiTinyMarginBegin"/>
+            </HBox>
+          </VBox>
+        </content>
+      </Panel>
+
+      <Panel
+        headerText="{i18n>relatedIncident}"
+        visible="{= !!${incident/ID} &amp;&amp; !${view>/showAI} }"
+        class="sapUiSmallMargin">
+        <content>
+          <VBox class="sapUiSmallMargin">
+            <Title text="{incident/title}" level="H5"/>
+            <Text text="{incident/description}" class="sapUiTinyMarginTop"/>
+            <HBox class="sapUiSmallMarginTop" alignItems="Center">
+              <ObjectStatus
+                text="{path: 'incident/severity', formatter: '.formatter.formatStatusLabel'}"
+                state="{path: 'incident/severity', formatter: '.formatter.severityState'}"/>
+              <Button
+                text="{i18n>viewIncident}"
+                type="Emphasized"
+                press=".onGoToIncident"
+                class="sapUiSmallMarginBegin"/>
+            </HBox>
+          </VBox>
+        </content>
+      </Panel>
+
+      <Panel headerText="{i18n>logsTitle}" class="sapUiSmallMargin">
+        <Table
+          items="{path: 'logs', parameters: {$orderby: 'sequence'}, templateShareable: false}"
+          growing="false"
+          noDataText="{i18n>noLogs}">
+          <columns>
+            <Column width="4rem"><Text text="#"/></Column>
+            <Column><Text text="{i18n>colStep}"/></Column>
+            <Column width="8rem"><Text text="{i18n>colLevel}"/></Column>
+            <Column width="12rem"><Text text="{i18n>colTimestamp}"/></Column>
+            <Column><Text text="{i18n>colText}"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{sequence}"/>
+                <Text text="{stepName}"/>
+                <ObjectStatus
+                  text="{path: 'logLevel', formatter: '.formatter.formatStatusLabel'}"
+                  state="{path: 'logLevel', formatter: '.formatter.statusState'}"/>
+                <Text text="{path: 'timestamp', formatter: '.formatter.formatDate'}"/>
+                <Text text="{text}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </Panel>
+    </content>
+  </Page>
+</mvc:View>

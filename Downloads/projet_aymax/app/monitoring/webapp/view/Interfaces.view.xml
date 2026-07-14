@@ -1,0 +1,52 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Interfaces"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="{i18n>interfacesTitle}" showNavButton="false">
+    <content>
+      <Table
+        id="interfacesTable"
+        items="{path: '/Interfaces', parameters: {$orderby: 'errorRate24h desc'}}"
+        growing="true"
+        growingScrollToLoad="true"
+        sticky="ColumnHeaders,HeaderToolbar"
+        mode="SingleSelectMaster"
+        itemPress=".onInterfacePress">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>interfacesTitle}" level="H2"/>
+            <ToolbarSpacer/>
+            <SearchField width="18rem" placeholder="{i18n>searchPlaceholder}" search=".onSearch" liveChange=".onSearch"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colName}"/></Column>
+          <Column><Text text="{i18n>colSender}"/></Column>
+          <Column><Text text="{i18n>colReceiver}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>colErrorRate}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>colVolume}"/></Column>
+          <Column><Text text="{i18n>colLastMessage}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation">
+            <cells>
+              <Text text="{name}"/>
+              <Text text="{senderComponent} → {receiverComponent}"/>
+              <Text text="{senderInterface} → {receiverInterface}"/>
+              <ObjectStatus
+                text="{status}"
+                state="{path: 'status', formatter: '.formatter.statusState'}"/>
+              <ObjectStatus
+                text="{path: 'errorRate24h', formatter: '.formatter.formatPercent'}"
+                state="{path: 'errorRate24h', formatter: '.formatter.errorRateState'}"/>
+              <Text text="{messageCount24h}"/>
+              <Text text="{path: 'lastMessageAt', formatter: '.formatter.formatDate'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

@@ -1,0 +1,99 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "po.monitoring",
+    "type": "application",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/monitoring/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "po.monitoring.view.App",
+      "type": "XML",
+      "id": "appView"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.ui.table": {}
+      }
+    },
+    "resources": {
+      "css": [{ "uri": "css/style.css" }]
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "po.monitoring.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "po.monitoring.view",
+        "controlId": "mainNavContainer",
+        "controlAggregation": "pages",
+        "async": true
+      },
+      "routes": [
+        { "name": "dashboard",       "pattern": "",                  "target": "dashboard" },
+        { "name": "interfaces",      "pattern": "interfaces",        "target": "interfaces" },
+        { "name": "interfaceDetail", "pattern": "interfaces/{id}",   "target": "interfaceDetail" },
+        { "name": "channels",        "pattern": "channels",             "target": "channels" },
+        { "name": "channelDetail",   "pattern": "channels/{id}",        "target": "channelDetail" },
+        { "name": "messages",        "pattern": "messages",             "target": "messages" },
+        { "name": "messageDetail",   "pattern": "messages/{id}",        "target": "messageDetail" },
+        { "name": "certificates",    "pattern": "certificates",         "target": "certificates" },
+        { "name": "certificateDetail","pattern": "certificates/{id}",   "target": "certificateDetail" },
+        { "name": "incidents",       "pattern": "incidents",            "target": "incidents" },
+        { "name": "incidentDetail",  "pattern": "incidents/{id}",       "target": "incidentDetail" }
+      ],
+      "targets": {
+        "dashboard":       { "viewName": "Dashboard",       "viewId": "dashboard" },
+        "interfaces":      { "viewName": "Interfaces",      "viewId": "interfaces" },
+        "interfaceDetail": { "viewName": "InterfaceDetail", "viewId": "interfaceDetail" },
+        "channels":        { "viewName": "Channels",        "viewId": "channels" },
+        "channelDetail":   { "viewName": "ChannelDetail",   "viewId": "channelDetail" },
+        "messages":        { "viewName": "Messages",        "viewId": "messages" },
+        "messageDetail":   { "viewName": "MessageDetail",   "viewId": "messageDetail" },
+        "certificates":    { "viewName": "Certificates",    "viewId": "certificates" },
+        "certificateDetail": { "viewName": "CertificateDetail", "viewId": "certificateDetail" },
+        "incidents":       { "viewName": "Incidents",       "viewId": "incidents" },
+        "incidentDetail":  { "viewName": "IncidentDetail",  "viewId": "incidentDetail" }
+      }
+    }
+  }
+}

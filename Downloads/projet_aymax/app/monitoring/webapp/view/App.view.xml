@@ -1,0 +1,127 @@
+<mvc:View
+  controllerName="po.monitoring.controller.App"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:tnt="sap.tnt"
+  xmlns:f="sap.f"
+  displayBlock="true"
+  height="100%">
+
+  <tnt:ToolPage id="toolPage" class="poMonitoring">
+    <tnt:header>
+      <f:ShellBar
+        id="shellBar"
+        title="{i18n>appTitle}"
+        showMenuButton="true"
+        menuButtonPressed=".onMenuButtonPressed"
+        homeIcon="sap-icon://it-host"
+        showNotifications="true"
+        notificationsNumber="{notif>/count}"
+        notificationsPressed=".onOpenNotifications">
+        <f:additionalContent>
+          <SearchField
+            id="globalSearch"
+            width="16rem"
+            placeholder="{i18n>searchPlaceholder}"
+            search=".onGlobalSearch"
+            liveChange=".onGlobalSearchSuggest"
+            enableSuggestions="true"
+            suggestionItems="{search>/suggestions}">
+            <SuggestionItem
+              text="{search>text}"
+              description="{search>description}"
+              key="{search>key}"/>
+          </SearchField>
+          <Text
+            text="{parts: [
+              {path: 'sync>/lastSyncAt'},
+              {path: 'sync>/busy'},
+              {path: 'sync>/autoPollEnabled'},
+              {path: 'sync>/autoPollIntervalSec'}
+            ], formatter: '.formatter.formatLastSync'}"
+            class="sapUiTinyMarginEnd poSyncStatus"/>
+          <Button
+            text="{i18n>syncPO}"
+            icon="sap-icon://synchronize"
+            type="Emphasized"
+            enabled="{= !${sync>/busy} }"
+            press=".onSyncPO"/>
+        </f:additionalContent>
+      </f:ShellBar>
+    </tnt:header>
+
+    <tnt:sideContent>
+      <tnt:SideNavigation
+        id="sideNavigation"
+        selectedKey="{nav>/selectedKey}"
+        itemSelect=".onNavItemSelect">
+        <tnt:NavigationList items="{nav>/items}">
+          <tnt:NavigationListItem
+            key="{nav>key}"
+            text="{nav>title}"
+            icon="{nav>icon}"/>
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+
+    <tnt:mainContents>
+      <NavContainer id="mainNavContainer" width="100%" height="100%"/>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+
+  <Popover
+    id="notifPopover"
+    placement="Bottom"
+    contentWidth="22rem"
+    showHeader="false"
+    class="poNotifPanel">
+    <content>
+      <VBox>
+        <HBox alignItems="Center" justifyContent="SpaceBetween" class="poNotifPanelHeader">
+          <VBox>
+            <Title text="{i18n>notificationsTitle}" level="H4"/>
+            <Text text="{parts: ['notif>/count'], formatter: '.formatter.formatNotifSubtitle'}" class="poNotifSubtitle"/>
+          </VBox>
+          <Button
+            text="{i18n>markAllRead}"
+            type="Transparent"
+            enabled="{= ${notif>/count} &gt; 0 }"
+            press=".onMarkAllRead"/>
+        </HBox>
+
+        <List
+          id="notifList"
+          items="{notif>/items}"
+          showSeparators="Inner"
+          noDataText="{i18n>noNotifications}"
+          mode="None"
+          class="poNotifList">
+          <CustomListItem type="Active" press=".onNotificationPress" class="poNotifItem">
+            <HBox alignItems="Start" class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+              <VBox class="poNotifIconWrap sapUiTinyMarginEnd">
+                <core:Icon
+                  src="{path: 'notif>severity', formatter: '.formatter.notifIcon'}"
+                  color="{path: 'notif>severity', formatter: '.formatter.notifIconColor'}"/>
+              </VBox>
+              <VBox width="100%">
+                <HBox justifyContent="SpaceBetween" alignItems="Start">
+                  <Title text="{notif>title}" level="H6" wrapping="true" class="poNotifTitle"/>
+                  <Text
+                    text="{path: 'notif>createdAt', formatter: '.formatter.formatRelativeTime'}"
+                    class="poNotifTime sapUiTinyMarginBegin"/>
+                </HBox>
+                <Text text="{notif>body}" maxLines="2" wrapping="true" class="poNotifBody"/>
+              </VBox>
+              <core:Icon
+                src="sap-icon://circle-task-2"
+                size="0.45rem"
+                color="#0a6ed1"
+                class="poNotifUnreadDot sapUiTinyMarginBegin"/>
+            </HBox>
+          </CustomListItem>
+        </List>
+      </VBox>
+    </content>
+  </Popover>
+</mvc:View>

@@ -1,0 +1,4 @@
+ID;activityType;text;author;createdAt;incident_ID
+88888888-8888-8888-8888-888888888801;CREATE;Incident créé automatiquement suite à l'erreur message BTSID-20260713-00002;SYSTEM;2026-07-13T09:15:00Z;55555555-5555-5555-5555-555555555501
+88888888-8888-8888-8888-888888888802;COMMENT;Timeout réseau côté SuccessFactors — vérifier le firewall et le timeout adaptateur REST (30s actuellement).;EXPLOITANT;2026-07-13T09:40:00Z;55555555-5555-5555-5555-555555555501
+88888888-8888-8888-8888-888888888803;CREATE;Incident créé automatiquement — certificat po_ssl_tax_gov bientôt expiré;SYSTEM;2026-07-13T08:00:00Z;55555555-5555-5555-5555-555555555502

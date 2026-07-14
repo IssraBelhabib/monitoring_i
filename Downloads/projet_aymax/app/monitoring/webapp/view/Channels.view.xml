@@ -1,0 +1,48 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Channels"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="{i18n>channelsTitle}" showNavButton="false">
+    <content>
+      <Table
+        id="channelsTable"
+        items="{path: '/Channels', parameters: {$orderby: 'channelId'}}"
+        growing="true"
+        growingScrollToLoad="true"
+        sticky="ColumnHeaders,HeaderToolbar"
+        mode="SingleSelectMaster"
+        itemPress=".onChannelPress">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>channelsTitle}" level="H2"/>
+            <ToolbarSpacer/>
+            <SearchField width="18rem" placeholder="{i18n>searchPlaceholder}" search=".onSearch" liveChange=".onSearch"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colChannelId}"/></Column>
+          <Column><Text text="{i18n>colAdapter}"/></Column>
+          <Column><Text text="{i18n>colDirection}"/></Column>
+          <Column><Text text="{i18n>colComponent}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+          <Column><Text text="{i18n>colError}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation">
+            <cells>
+              <Text text="{channelId}"/>
+              <Text text="{adapterType}"/>
+              <Text text="{direction}"/>
+              <Text text="{component}"/>
+              <ObjectStatus
+                text="{state}"
+                state="{path: 'state', formatter: '.formatter.statusState'}"/>
+              <Text text="{lastError}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

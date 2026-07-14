@@ -1,0 +1,250 @@
+html, body, #content, .sapUiBody, .sapUiView {
+  height: 100%;
+}
+
+.poMonitoring .sapTntToolPageContent,
+.poMonitoring .sapTntToolPageMainContent,
+.poMonitoring #mainNavContainer,
+.poMonitoring .sapMNavItem,
+.poDashboardPage {
+  height: 100%;
+}
+
+.poMonitoring .sapTntToolPageContent {
+  background: var(--sapBackgroundColor);
+}
+
+.poMonitoring .poSyncStatus {
+  font-size: 0.75rem;
+  color: var(--sapContent_LabelColor);
+  white-space: nowrap;
+  align-self: center;
+}
+
+.poMonitoring .poKpiTile {
+  min-height: 6rem;
+}
+
+.poMonitoring .poKpiNumber {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.poMonitoring .poKpiLabel {
+  color: var(--sapContent_LabelColor);
+  margin-top: 0.25rem;
+}
+
+.poMonitoring .poStatusError {
+  color: var(--sapNegativeColor);
+}
+
+.poMonitoring .poStatusWarning {
+  color: var(--sapCriticalColor);
+}
+
+.poMonitoring .poStatusOk {
+  color: var(--sapPositiveColor);
+}
+
+/* ─── Cloche notifications moderne ─── */
+.poNotifBellWrap {
+  position: relative;
+  margin-right: 0.25rem;
+}
+
+.poNotifBadge {
+  position: absolute;
+  top: -0.15rem;
+  right: -0.15rem;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.25rem;
+  border-radius: 0.75rem;
+  background: #e53935;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.15rem;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--sapShellColor, #1d2d3e);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poNotifBadgePulse {
+  animation: poBadgePulse 0.55s ease-out 2;
+}
+
+@keyframes poBadgePulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.poNotifPanel .sapMPopoverCont {
+  padding: 0;
+}
+
+.poNotifPanelHeader {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--sapGroup_ContentBorderColor, #3a4552);
+  background: var(--sapGroup_TitleBackground, #1d2d3e);
+}
+
+.poNotifSubtitle {
+  color: var(--sapContent_LabelColor);
+  font-size: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.poNotifList {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.poNotifItem {
+  transition: background 0.15s ease;
+}
+
+.poNotifItem:hover {
+  background: var(--sapList_Hover_Background);
+}
+
+.poNotifIconWrap {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--sapGroup_ContentBackground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.poNotifTitle {
+  font-weight: 600 !important;
+}
+
+.poNotifBody {
+  color: var(--sapContent_LabelColor);
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+}
+
+.poNotifTime {
+  color: var(--sapContent_LabelColor);
+  font-size: 0.7rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.poNotifUnreadDot {
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.poAiPanel {
+  border-left: 4px solid #f0ab00;
+  background: var(--sapGroup_ContentBackground);
+}
+
+.poStatCard {
+  min-height: 10rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--sapGroup_ContentBackground);
+  border: 1px solid var(--sapGroup_ContentBorderColor, #3a4552);
+}
+
+.poStatList {
+  background: transparent;
+}
+
+.poStatCount {
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-width: 2rem;
+  text-align: right;
+}
+
+/* ─── Dashboard moderne ─── */
+.poKpiGrid {
+  gap: 0.5rem;
+}
+
+.poKpiTileModern {
+  width: 10.5rem;
+  min-height: 7rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #1e2a3a 0%, #16202d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  align-items: center;
+  justify-content: center;
+}
+
+.poKpiIcon {
+  font-size: 1.4rem;
+  color: #5dade2;
+  margin-bottom: 0.35rem;
+}
+
+.poIconError { color: #e74c3c; }
+.poIconWarn { color: #f39c12; }
+
+.poGlassPanel {
+  border-radius: 1rem !important;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(30, 42, 58, 0.95), rgba(22, 32, 45, 0.98)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.poStatCardModern {
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+}
+
+.poStatTag {
+  font-size: 0.8rem;
+  color: var(--sapContent_LabelColor);
+}
+
+.poOrbGrid {
+  gap: 1rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.poOrbCard {
+  min-width: 7.5rem;
+}
+
+.poOrbRing {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.poOrbRing:hover {
+  transform: scale(1.04);
+}
+
+.poOrbValue {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ecf0f1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.poOrbLabel {
+  color: var(--sapContent_LabelColor);
+  text-align: center;
+}

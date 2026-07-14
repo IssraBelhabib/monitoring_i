@@ -1,0 +1,37 @@
+{
+  "name": "po-monitoring",
+  "version": "1.0.0",
+  "description": "Supervision SAP PO 7.5 — développement local avec données mock",
+  "private": true,
+  "scripts": {
+    "start": "cds watch",
+    "build": "cds build",
+    "deploy": "cds deploy --to sqlite:data/po-monitoring.db"
+  },
+  "dependencies": {
+    "@sap/cds": "^8",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^1",
+    "@sap/cds-dk": "^8",
+    "cds-plugin-ui5": "^0.9"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "database": "data/po-monitoring.db"
+        }
+      }
+    },
+    "cds-plugin-ui5": {
+      "modules": {
+        "monitoring": {
+          "mountPath": "/monitoring/webapp"
+        }
+      }
+    }
+  }
+}

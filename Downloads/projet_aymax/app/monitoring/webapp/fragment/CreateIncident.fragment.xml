@@ -1,0 +1,55 @@
+<core:FragmentDefinition
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Dialog
+    id="createIncidentDialog"
+    title="{i18n>createIncidentTitle}"
+    contentWidth="28rem"
+    draggable="true"
+    resizable="true">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Label text="{i18n>colTitle}" required="true"/>
+        <Input value="{createInc>/title}" maxLength="200" width="100%" class="sapUiTinyMarginBottom"/>
+
+        <Label text="{i18n>colDescription}"/>
+        <TextArea value="{createInc>/description}" rows="4" width="100%" class="sapUiTinyMarginBottom"/>
+
+        <Label text="{i18n>colSeverity}" required="true"/>
+        <Select selectedKey="{createInc>/severity}" width="100%" class="sapUiTinyMarginBottom">
+          <core:Item key="LOW" text="{i18n>severity_LOW}"/>
+          <core:Item key="MEDIUM" text="{i18n>severity_MEDIUM}"/>
+          <core:Item key="HIGH" text="{i18n>severity_HIGH}"/>
+          <core:Item key="CRITICAL" text="{i18n>severity_CRITICAL}"/>
+        </Select>
+
+        <Label text="{i18n>linkMessage}" visible="{createInc>/showMessageLink}" class="sapUiSmallMarginTop"/>
+        <ComboBox
+          selectedKey="{createInc>/message_ID}"
+          items="{createInc>/messages}"
+          visible="{createInc>/showMessageLink}"
+          width="100%"
+          placeholder="{i18n>selectMessage}">
+          <core:Item key="{ID}" text="{label}"/>
+        </ComboBox>
+
+        <Label text="{i18n>linkCertificate}" visible="{createInc>/showCertLink}" class="sapUiSmallMarginTop"/>
+        <ComboBox
+          selectedKey="{createInc>/certificate_ID}"
+          items="{createInc>/certificates}"
+          visible="{createInc>/showCertLink}"
+          width="100%"
+          placeholder="{i18n>selectCertificate}">
+          <core:Item key="{ID}" text="{label}"/>
+        </ComboBox>
+      </VBox>
+    </content>
+    <beginButton>
+      <Button text="{i18n>createIncidentConfirm}" type="Emphasized" press=".onConfirmCreateIncident"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onCancelCreateIncident"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

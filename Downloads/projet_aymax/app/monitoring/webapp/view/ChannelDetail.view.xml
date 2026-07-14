@@ -1,0 +1,140 @@
+<mvc:View
+  controllerName="po.monitoring.controller.ChannelDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    title="{i18n>channelDetailTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busy="{detail>/busy}">
+    <headerContent>
+      <Button
+        text="{i18n>viewInterface}"
+        icon="sap-icon://connected"
+        type="Transparent"
+        visible="{detail>/hasInterface}"
+        press=".onGoToInterface"/>
+      <Button
+        text="{i18n>reportIncident}"
+        icon="sap-icon://alert"
+        type="Emphasized"
+        visible="{detail>/canReportIncident}"
+        press=".onReportIncident"/>
+    </headerContent>
+    <content>
+      <ObjectHeader
+        title="{detail>/channelId}"
+        number="{detail>/adapterType}"
+        numberUnit="{i18n>colAdapter}">
+        <attributes>
+          <ObjectAttribute title="{i18n>colDirection}" text="{detail>/directionLabel}"/>
+          <ObjectAttribute title="{i18n>colComponent}" text="{detail>/component}"/>
+          <ObjectAttribute title="{i18n>colParty}" text="{detail>/party}"/>
+          <ObjectAttribute title="{i18n>colInterface}" text="{detail>/interfaceName}"/>
+          <ObjectAttribute
+            title="{i18n>colLastErrorAt}"
+            text="{path: 'detail>/lastErrorAt', formatter: '.formatter.formatDate'}"/>
+        </attributes>
+        <statuses>
+          <ObjectStatus
+            title="{i18n>colStatus}"
+            text="{detail>/stateLabel}"
+            state="{path: 'detail>/state', formatter: '.formatter.statusState'}"/>
+        </statuses>
+      </ObjectHeader>
+
+      <Panel
+        headerText="{i18n>colError}"
+        visible="{= !!${detail>/lastError} }"
+        class="sapUiResponsiveContentPadding">
+        <Text text="{detail>/lastError}" wrapping="true"/>
+      </Panel>
+
+      <IconTabBar class="sapUiResponsiveContentPadding">
+        <items>
+          <IconTabFilter text="{i18n>messagesTitle}" icon="sap-icon://email">
+            <Table
+              items="{detail>/messages}"
+              growing="false"
+              noDataText="{i18n>noMessages}">
+              <columns>
+                <Column><Text text="{i18n>colMessageId}"/></Column>
+                <Column><Text text="{i18n>colStatus}"/></Column>
+                <Column><Text text="{i18n>colStarted}"/></Column>
+                <Column><Text text="{i18n>colError}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onMessagePress">
+                  <cells>
+                    <Text text="{detail>messageId}"/>
+                    <ObjectStatus
+                      text="{path: 'detail>status', formatter: '.formatter.formatStatusLabel'}"
+                      state="{path: 'detail>status', formatter: '.formatter.statusState'}"/>
+                    <Text text="{path: 'detail>startedAt', formatter: '.formatter.formatDate'}"/>
+                    <Text text="{detail>errorText}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+
+          <IconTabFilter text="{i18n>incidentsTitle}" icon="sap-icon://alert">
+            <Table
+              items="{detail>/incidents}"
+              growing="false"
+              noDataText="{i18n>noIncidents}">
+              <columns>
+                <Column><Text text="{i18n>colTitle}"/></Column>
+                <Column><Text text="{i18n>colSeverity}"/></Column>
+                <Column><Text text="{i18n>colStatus}"/></Column>
+                <Column><Text text="{i18n>colCreated}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onIncidentPress">
+                  <cells>
+                    <Text text="{detail>title}"/>
+                    <ObjectStatus
+                      text="{detail>severityLabel}"
+                      state="{path: 'detail>severity', formatter: '.formatter.severityState'}"/>
+                    <ObjectStatus
+                      text="{detail>statusLabel}"
+                      state="{path: 'detail>status', formatter: '.formatter.statusState'}"/>
+                    <Text text="{path: 'detail>createdAt', formatter: '.formatter.formatDate'}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+
+          <IconTabFilter text="{i18n>certificatesTitle}" icon="sap-icon://key">
+            <Table
+              items="{detail>/certificates}"
+              growing="false"
+              noDataText="{i18n>noCertificates}">
+              <columns>
+                <Column><Text text="{i18n>colAlias}"/></Column>
+                <Column><Text text="{i18n>colStatus}"/></Column>
+                <Column><Text text="{i18n>colValidTo}"/></Column>
+                <Column><Text text="{i18n>colDaysLeft}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onCertificatePress">
+                  <cells>
+                    <Text text="{detail>alias}"/>
+                    <ObjectStatus
+                      text="{detail>statusLabel}"
+                      state="{path: 'detail>status', formatter: '.formatter.statusState'}"/>
+                    <Text text="{path: 'detail>validTo', formatter: '.formatter.formatDate'}"/>
+                    <Text text="{detail>daysUntilExpiry}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+  </Page>
+</mvc:View>

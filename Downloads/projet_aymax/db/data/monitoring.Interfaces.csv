@@ -1,0 +1,4 @@
+ID;name;namespace;senderComponent;receiverComponent;senderParty;receiverParty;senderInterface;receiverInterface;status;lastMessageAt;errorRate24h;messageCount24h;collectedAt
+11111111-1111-1111-1111-111111111101;Order-to-Cash IDoc;urn:sap-com:scenario;ERP_ECC;S4HANA;PARTY_ERP;PARTY_S4;ORDERS05;ORDERS05;ACTIVE;2026-07-13T10:45:00Z;2.50;1200;2026-07-13T11:00:00Z
+11111111-1111-1111-1111-111111111102;Invoice SOAP;urn:sap-com:scenario;S4HANA;TAX_AUTH;PARTY_S4;PARTY_TAX;Invoice_Out;Invoice_In;ACTIVE;2026-07-13T10:30:00Z;0.80;450;2026-07-13T11:00:00Z
+11111111-1111-1111-1111-111111111103;HR Employee Sync;urn:sap-com:scenario;SUCCESSFACTORS;ERP_ECC;PARTY_SF;PARTY_ERP;Employee;Employee;ERROR;2026-07-13T09:15:00Z;12.00;89;2026-07-13T11:00:00Z

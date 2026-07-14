@@ -1,0 +1,4 @@
+ID;name;entityType;condition;channel;recipients;active
+88888888-8888-8888-8888-888888888801;Taux erreur interface > 5%;INTERFACE;errorRate24h > 5;EMAIL;ops-team@company.com;true
+88888888-8888-8888-8888-888888888802;Certificat expire < 14 jours;CERTIFICATE;daysUntilExpiry <= 14;IN_APP;ops-team@company.com;true
+88888888-8888-8888-8888-888888888803;Canal en erreur;CHANNEL;state = ERROR;EMAIL;ops-team@company.com;true

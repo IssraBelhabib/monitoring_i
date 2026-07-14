@@ -1,0 +1,54 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Certificates"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="{i18n>certificatesTitle}" showNavButton="false">
+    <content>
+      <Table
+        id="certificatesTable"
+        items="{path: '/Certificates', parameters: {$orderby: 'daysUntilExpiry'}}"
+        growing="true"
+        growingScrollToLoad="true"
+        sticky="ColumnHeaders,HeaderToolbar"
+        mode="SingleSelectMaster"
+        itemPress=".onCertificatePress">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>certificatesTitle}" level="H2"/>
+            <ToolbarSpacer/>
+            <SearchField width="18rem" placeholder="{i18n>searchPlaceholder}" search=".onSearch" liveChange=".onSearch"/>
+            <Button
+              text="{i18n>exportAtRisk}"
+              icon="sap-icon://excel-attachment"
+              type="Transparent"
+              tooltip="{i18n>exportAtRiskTooltip}"
+              press=".onExportAtRisk"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colAlias}"/></Column>
+          <Column><Text text="{i18n>colSubject}"/></Column>
+          <Column><Text text="{i18n>colValidTo}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>colDaysLeft}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation">
+            <cells>
+              <Text text="{alias}"/>
+              <Text text="{subjectDN}"/>
+              <Text text="{path: 'validTo', formatter: '.formatter.formatDate'}"/>
+              <ObjectStatus
+                text="{daysUntilExpiry}"
+                state="{= ${daysUntilExpiry} &lt;= 7 ? 'Error' : (${daysUntilExpiry} &lt;= 30 ? 'Warning' : 'Success') }"/>
+              <ObjectStatus
+                text="{path: 'status', formatter: '.formatter.formatStatusLabel'}"
+                state="{path: 'status', formatter: '.formatter.statusState'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

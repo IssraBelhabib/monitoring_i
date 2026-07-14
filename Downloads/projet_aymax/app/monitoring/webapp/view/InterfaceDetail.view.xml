@@ -1,0 +1,91 @@
+<mvc:View
+  controllerName="po.monitoring.controller.InterfaceDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    title="{= ${view>/title} || ${i18n>interfaceDetailTitle} }"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busy="{view>/busy}">
+    <content>
+      <ObjectHeader
+        title="{name}"
+        number="{path: 'errorRate24h', formatter: '.formatter.formatPercent'}"
+        numberUnit="{i18n>colErrorRate}">
+        <attributes>
+          <ObjectAttribute title="{i18n>colSender}" text="{senderComponent} → {receiverComponent}"/>
+          <ObjectAttribute title="{i18n>colReceiver}" text="{senderInterface} → {receiverInterface}"/>
+          <ObjectAttribute title="{i18n>colStatus}" text="{path: 'status', formatter: '.formatter.formatStatusLabel'}"/>
+          <ObjectAttribute title="{i18n>colVolume}" text="{messageCount24h}"/>
+          <ObjectAttribute title="{i18n>colLastMessage}" text="{path: 'lastMessageAt', formatter: '.formatter.formatDate'}"/>
+        </attributes>
+        <statuses>
+          <ObjectStatus
+            title="{i18n>colStatus}"
+            text="{path: 'status', formatter: '.formatter.formatStatusLabel'}"
+            state="{path: 'status', formatter: '.formatter.statusState'}"/>
+        </statuses>
+      </ObjectHeader>
+
+      <IconTabBar class="sapUiResponsiveContentPadding">
+        <items>
+          <IconTabFilter text="{i18n>channelsTitle}" icon="sap-icon://connected">
+            <Table
+              items="{path: 'channels', parameters: {$$ownRequest: true}, templateShareable: false}"
+              growing="false"
+              noDataText="{i18n>noChannels}">
+              <columns>
+                <Column><Text text="{i18n>colChannelId}"/></Column>
+                <Column><Text text="{i18n>colAdapter}"/></Column>
+                <Column><Text text="{i18n>colDirection}"/></Column>
+                <Column><Text text="{i18n>colStatus}"/></Column>
+                <Column><Text text="{i18n>colError}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onChannelPress">
+                  <cells>
+                    <Text text="{channelId}"/>
+                    <Text text="{adapterType}"/>
+                    <Text text="{direction}"/>
+                    <ObjectStatus
+                      text="{path: 'state', formatter: '.formatter.formatStatusLabel'}"
+                      state="{path: 'state', formatter: '.formatter.statusState'}"/>
+                    <Text text="{lastError}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+
+          <IconTabFilter text="{i18n>messagesTitle}" icon="sap-icon://email">
+            <Table
+              items="{path: 'messages', parameters: {$$ownRequest: true, $orderby: 'startedAt desc'}, templateShareable: false}"
+              growing="false"
+              noDataText="{i18n>noMessages}">
+              <columns>
+                <Column><Text text="{i18n>colMessageId}"/></Column>
+                <Column><Text text="{i18n>colStatus}"/></Column>
+                <Column><Text text="{i18n>colStarted}"/></Column>
+                <Column><Text text="{i18n>colError}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onMessagePress">
+                  <cells>
+                    <Text text="{messageId}"/>
+                    <ObjectStatus
+                      text="{path: 'status', formatter: '.formatter.formatStatusLabel'}"
+                      state="{path: 'status', formatter: '.formatter.statusState'}"/>
+                    <Text text="{path: 'startedAt', formatter: '.formatter.formatDate'}"/>
+                    <Text text="{errorText}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </IconTabFilter>
+        </items>
+      </IconTabBar>
+    </content>
+  </Page>
+</mvc:View>

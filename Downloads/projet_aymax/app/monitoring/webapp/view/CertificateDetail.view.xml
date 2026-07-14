@@ -1,0 +1,80 @@
+<mvc:View
+  controllerName="po.monitoring.controller.CertificateDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    title="{i18n>certificateDetailTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busy="{detail>/busy}">
+    <headerContent>
+      <Button
+        text="{i18n>viewChannel}"
+        icon="sap-icon://it-host"
+        type="Transparent"
+        visible="{detail>/hasChannel}"
+        press=".onGoToChannel"/>
+      <Button
+        text="{i18n>reportIncident}"
+        icon="sap-icon://alert"
+        type="Emphasized"
+        visible="{detail>/canReportIncident}"
+        press=".onReportIncident"/>
+    </headerContent>
+    <content>
+      <ObjectHeader
+        title="{detail>/alias}"
+        number="{detail>/daysUntilExpiry}"
+        numberUnit="{i18n>colDaysLeft}">
+        <attributes>
+          <ObjectAttribute title="{i18n>colSubject}" text="{detail>/subjectDN}"/>
+          <ObjectAttribute title="{i18n>colIssuer}" text="{detail>/issuerDN}"/>
+          <ObjectAttribute title="{i18n>colKeystore}" text="{detail>/keystoreView}"/>
+          <ObjectAttribute
+            title="{i18n>colValidFrom}"
+            text="{path: 'detail>/validFrom', formatter: '.formatter.formatDate'}"/>
+          <ObjectAttribute
+            title="{i18n>colValidTo}"
+            text="{path: 'detail>/validTo', formatter: '.formatter.formatDate'}"/>
+          <ObjectAttribute title="{i18n>colChannel}" text="{detail>/channelName}"/>
+        </attributes>
+        <statuses>
+          <ObjectStatus
+            title="{i18n>colStatus}"
+            text="{detail>/statusLabel}"
+            state="{path: 'detail>/status', formatter: '.formatter.statusState'}"/>
+        </statuses>
+      </ObjectHeader>
+
+      <Panel headerText="{i18n>incidentsTitle}" class="sapUiResponsiveContentPadding">
+        <Table
+          items="{detail>/incidents}"
+          growing="false"
+          noDataText="{i18n>noIncidents}">
+          <columns>
+            <Column><Text text="{i18n>colTitle}"/></Column>
+            <Column><Text text="{i18n>colSeverity}"/></Column>
+            <Column><Text text="{i18n>colStatus}"/></Column>
+            <Column><Text text="{i18n>colCreated}"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem type="Navigation" press=".onIncidentPress">
+              <cells>
+                <Text text="{detail>title}"/>
+                <ObjectStatus
+                  text="{detail>severityLabel}"
+                  state="{path: 'detail>severity', formatter: '.formatter.severityState'}"/>
+                <ObjectStatus
+                  text="{detail>statusLabel}"
+                  state="{path: 'detail>status', formatter: '.formatter.statusState'}"/>
+                <Text text="{path: 'detail>createdAt', formatter: '.formatter.formatDate'}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </Panel>
+    </content>
+  </Page>
+</mvc:View>

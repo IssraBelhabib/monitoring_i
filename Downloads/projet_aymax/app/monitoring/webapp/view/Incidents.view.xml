@@ -1,0 +1,71 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Incidents"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="{i18n>incidentsTitle}" showNavButton="false">
+    <content>
+      <Table
+        id="incidentsTable"
+        items="{path: '/Incidents', parameters: {$orderby: 'createdAt desc'}, templateShareable: false}"
+        growing="true"
+        growingScrollToLoad="true"
+        sticky="ColumnHeaders,HeaderToolbar"
+        mode="SingleSelectMaster"
+        itemPress=".onIncidentPress">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>incidentsTitle}" level="H2"/>
+            <ToolbarSpacer/>
+            <SegmentedButton selectedKey="{view>/filter}" selectionChange=".onFilterChange">
+              <items>
+                <SegmentedButtonItem key="open" text="{i18n>filterOpen}"/>
+                <SegmentedButtonItem key="all" text="{i18n>filterAll}"/>
+                <SegmentedButtonItem key="resolved" text="{i18n>filterResolved}"/>
+              </items>
+            </SegmentedButton>
+            <SearchField width="16rem" placeholder="{i18n>searchPlaceholder}" search=".onSearch" liveChange=".onSearch"/>
+            <Button
+              text="{i18n>exportCsv}"
+              icon="sap-icon://excel-attachment"
+              type="Transparent"
+              tooltip="{i18n>exportCsvTooltip}"
+              press=".onExport"/>
+            <Button
+              text="{i18n>createIncident}"
+              icon="sap-icon://add"
+              type="Emphasized"
+              press=".onOpenCreateIncident"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colTitle}"/></Column>
+          <Column><Text text="{i18n>colSeverity}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+          <Column><Text text="{i18n>colAssignee}"/></Column>
+          <Column><Text text="{i18n>colSource}"/></Column>
+          <Column><Text text="{i18n>colCreated}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation">
+            <cells>
+              <VBox>
+                <Title text="{title}" level="H5"/>
+                <Text text="{description}" maxLines="2"/>
+              </VBox>
+              <ObjectStatus
+                text="{path: 'severity', formatter: '.formatter.formatStatusLabel'}"
+                state="{path: 'severity', formatter: '.formatter.severityState'}"/>
+              <ObjectStatus
+                text="{path: 'status', formatter: '.formatter.formatStatusLabel'}"
+                state="{path: 'status', formatter: '.formatter.statusState'}"/>
+              <Text text="{= ${assignedTo} || ${i18n>unassigned} }"/>
+              <Text text="{path: 'source', formatter: '.formatter.formatSource'}"/>
+              <Text text="{path: 'createdAt', formatter: '.formatter.formatDate'}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

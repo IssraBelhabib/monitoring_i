@@ -1,0 +1,185 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    id="dashboardPage"
+    title="{i18n>dashboardTitle}"
+    showNavButton="false"
+    enableScrolling="true"
+    class="poDashboardPage">
+    <customHeader>
+      <OverflowToolbar>
+        <Title text="{i18n>dashboardTitle}" level="H2" class="sapUiTinyMarginBegin"/>
+        <ToolbarSpacer/>
+        <MenuButton text="{i18n>exportReports}" icon="sap-icon://excel-attachment" type="Transparent">
+          <menu>
+            <Menu itemSelected=".onExportReport">
+              <MenuItem key="errors" text="{i18n>exportErrors}" icon="sap-icon://error"/>
+              <MenuItem key="incidents" text="{i18n>exportOpenIncidents}" icon="sap-icon://alert"/>
+              <MenuItem key="certificates" text="{i18n>exportAtRisk}" icon="sap-icon://key"/>
+            </Menu>
+          </menu>
+        </MenuButton>
+      </OverflowToolbar>
+    </customHeader>
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <MessageStrip
+          text="{dash>/errorMessage}"
+          type="Error"
+          showIcon="true"
+          visible="{= !!${dash>/errorMessage} }"
+          class="sapUiSmallMarginBottom"/>
+
+        <HBox wrap="Wrap" alignItems="Stretch" class="poKpiGrid">
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://connected" class="poKpiIcon"/>
+            <Text text="{dash>/interfaces}" class="poKpiNumber"/>
+            <Text text="{i18n>kpiInterfaces}" class="poKpiLabel"/>
+          </VBox>
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://email" class="poKpiIcon"/>
+            <Text text="{dash>/messages}" class="poKpiNumber"/>
+            <Text text="{i18n>kpiMessages}" class="poKpiLabel"/>
+          </VBox>
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://error" class="poKpiIcon poIconError"/>
+            <Text text="{dash>/errors}" class="poKpiNumber poStatusError"/>
+            <Text text="{i18n>kpiErrors}" class="poKpiLabel"/>
+          </VBox>
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://key" class="poKpiIcon poIconWarn"/>
+            <Text text="{dash>/certificatesAtRisk}" class="poKpiNumber poStatusWarning"/>
+            <Text text="{i18n>kpiCertificates}" class="poKpiLabel"/>
+          </VBox>
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://alert" class="poKpiIcon poIconWarn"/>
+            <Text text="{dash>/openIncidents}" class="poKpiNumber poStatusWarning"/>
+            <Text text="{i18n>kpiIncidents}" class="poKpiLabel"/>
+          </VBox>
+          <VBox class="poKpiTile poKpiTileModern">
+            <core:Icon src="sap-icon://bell" class="poKpiIcon"/>
+            <Text text="{dash>/unreadNotifications}" class="poKpiNumber poStatusWarning"/>
+            <Text text="{i18n>kpiNotifications}" class="poKpiLabel"/>
+          </VBox>
+        </HBox>
+
+        <Panel headerText="{i18n>statsTitle}" class="sapUiSmallMarginTop poGlassPanel">
+          <HBox wrap="Wrap" justifyContent="SpaceAround" alignItems="Center" class="sapUiSmallMargin poOrbGrid" items="{dash>/orbs}">
+            <items>
+              <VBox alignItems="Center" class="poOrbCard sapUiTinyMargin">
+                <core:HTML content="{dash>html}"/>
+                <Title text="{dash>label}" level="H6" class="poOrbLabel sapUiTinyMarginTop"/>
+              </VBox>
+            </items>
+          </HBox>
+
+          <HBox wrap="Wrap" class="sapUiSmallMargin">
+            <VBox class="sapUiTinyMargin poStatCard poStatCardModern" width="18rem">
+              <Title text="{i18n>statsMessagesByStatus}" level="H5" class="sapUiTinyMarginBottom"/>
+              <List items="{dash>/messagesByStatus}" showSeparators="None" noDataText="{i18n>noStatsData}">
+                <CustomListItem>
+                  <HBox alignItems="Center" width="100%" class="sapUiTinyMarginBottom">
+                    <Text text="{path: 'dash>status', formatter: '.formatter.formatStatusLabel'}" width="6rem" class="poStatTag"/>
+                    <ProgressIndicator
+                      percentValue="{dash>percent}"
+                      displayValue="{dash>count}"
+                      width="100%"
+                      state="{path: 'dash>status', formatter: '.formatter.barState'}"/>
+                  </HBox>
+                </CustomListItem>
+              </List>
+            </VBox>
+            <VBox class="sapUiTinyMargin poStatCard poStatCardModern" width="18rem">
+              <Title text="{i18n>statsChannelsByState}" level="H5" class="sapUiTinyMarginBottom"/>
+              <List items="{dash>/channelsByState}" showSeparators="None" noDataText="{i18n>noStatsData}">
+                <CustomListItem>
+                  <HBox alignItems="Center" width="100%" class="sapUiTinyMarginBottom">
+                    <Text text="{path: 'dash>state', formatter: '.formatter.formatStatusLabel'}" width="6rem" class="poStatTag"/>
+                    <ProgressIndicator
+                      percentValue="{dash>percent}"
+                      displayValue="{dash>count}"
+                      width="100%"
+                      state="{path: 'dash>state', formatter: '.formatter.barState'}"/>
+                  </HBox>
+                </CustomListItem>
+              </List>
+            </VBox>
+            <VBox class="sapUiTinyMargin poStatCard poStatCardModern" width="18rem">
+              <Title text="{i18n>statsIncidentsBySeverity}" level="H5" class="sapUiTinyMarginBottom"/>
+              <List items="{dash>/incidentsBySeverity}" showSeparators="None" noDataText="{i18n>noStatsData}">
+                <CustomListItem>
+                  <HBox alignItems="Center" justifyContent="SpaceBetween" width="100%">
+                    <ObjectStatus
+                      text="{path: 'dash>severity', formatter: '.formatter.formatStatusLabel'}"
+                      state="{path: 'dash>severity', formatter: '.formatter.severityState'}"/>
+                    <Text text="{dash>count}" class="poStatCount"/>
+                  </HBox>
+                </CustomListItem>
+              </List>
+            </VBox>
+            <VBox class="sapUiTinyMargin poStatCard poStatCardModern" width="18rem">
+              <Title text="{i18n>statsGlobalRates}" level="H5" class="sapUiTinyMarginBottom"/>
+              <VBox class="sapUiTinyMarginTop">
+                <Label text="{i18n>statsAvgLatency}"/>
+                <Text text="{path: 'dash>/avgLatencyMs', formatter: '.formatter.formatLatencyMs'}" class="poKpiNumber poStatusOk"/>
+              </VBox>
+            </VBox>
+          </HBox>
+        </Panel>
+
+        <Panel headerText="{i18n>topErrorInterfaces}" class="sapUiSmallMarginTop poGlassPanel">
+          <List items="{dash>/topErrorInterfaces}" noDataText="{i18n>noTopInterfaces}" mode="None">
+            <CustomListItem type="Navigation" press=".onTopInterfacePress">
+              <HBox alignItems="Center" justifyContent="SpaceBetween" width="100%" class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+                <VBox>
+                  <Title text="{dash>name}" level="H6"/>
+                  <Text text="{parts: [{path: 'dash>volume'}], formatter: '.formatter.formatVolumeLabel'}"/>
+                </VBox>
+                <ObjectStatus
+                  text="{path: 'dash>errorRate', formatter: '.formatter.formatPercent'}"
+                  state="{path: 'dash>errorRate', formatter: '.formatter.errorRateState'}"/>
+              </HBox>
+            </CustomListItem>
+          </List>
+        </Panel>
+
+        <Panel headerText="{i18n>recentErrors}" class="sapUiSmallMarginTop poGlassPanel">
+          <List items="{dash>/recentErrors}" noDataText="{i18n>noRecentErrors}" mode="None">
+            <CustomListItem type="Navigation" press=".onMessagePress">
+              <VBox class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+                <Title text="{dash>messageId}" level="H6"/>
+                <Text text="{dash>errorText}" maxLines="2"/>
+              </VBox>
+            </CustomListItem>
+          </List>
+        </Panel>
+
+        <Panel headerText="{i18n>metricsTitle}" class="sapUiSmallMarginTop poGlassPanel">
+          <List items="{dash>/metrics}" noDataText="{i18n>noMetrics}" mode="None">
+            <StandardListItem
+              title="{dash>interfaceName}"
+              description="{parts: [{path: 'dash>metricLabel'}, {path: 'dash>metricValue'}], formatter: '.formatter.formatMetricLine'}"
+              icon="sap-icon://chart-axis"/>
+          </List>
+        </Panel>
+
+        <Panel headerText="{i18n>expiringCerts}" class="sapUiSmallMarginTop poGlassPanel">
+          <List items="{dash>/expiringCerts}" noDataText="{i18n>noExpiringCerts}" mode="None">
+            <StandardListItem
+              type="Navigation"
+              title="{dash>alias}"
+              description="{dash>subjectDN}"
+              info="{path: 'dash>daysUntilExpiry', formatter: '.formatter.formatDaysLeft'}"
+              infoState="Warning"
+              icon="sap-icon://key"
+              press=".onCertificatePress"/>
+          </List>
+        </Panel>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

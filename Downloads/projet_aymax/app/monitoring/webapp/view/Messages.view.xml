@@ -1,0 +1,62 @@
+<mvc:View
+  controllerName="po.monitoring.controller.Messages"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <Page title="{i18n>messagesTitle}" showNavButton="false">
+    <content>
+      <Table
+        id="messagesTable"
+        items="{path: '/Messages', parameters: {$orderby: 'startedAt desc'}}"
+        growing="true"
+        growingScrollToLoad="true"
+        sticky="ColumnHeaders,HeaderToolbar"
+        mode="SingleSelectMaster"
+        itemPress=".onMessagePress">
+        <headerToolbar>
+          <OverflowToolbar>
+            <Title text="{i18n>messagesTitle}" level="H2"/>
+            <ToolbarSpacer/>
+            <SearchField width="18rem" placeholder="{i18n>searchPlaceholder}" search=".onSearch" liveChange=".onSearch"/>
+            <SegmentedButton selectedKey="{view>/filter}" selectionChange=".onFilterChange">
+              <items>
+                <SegmentedButtonItem key="all" text="{i18n>filterAll}"/>
+                <SegmentedButtonItem key="errors" text="{i18n>filterErrors}"/>
+              </items>
+            </SegmentedButton>
+            <Button
+              text="{i18n>exportCsv}"
+              icon="sap-icon://excel-attachment"
+              type="Transparent"
+              tooltip="{i18n>exportCsvTooltip}"
+              press=".onExport"/>
+          </OverflowToolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="{i18n>colMessageId}"/></Column>
+          <Column><Text text="{i18n>colStatus}"/></Column>
+          <Column><Text text="{i18n>colSender}"/></Column>
+          <Column><Text text="{i18n>colReceiver}"/></Column>
+          <Column><Text text="{i18n>colStarted}"/></Column>
+          <Column hAlign="End"><Text text="{i18n>colDuration}"/></Column>
+          <Column><Text text="{i18n>colError}"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Navigation">
+            <cells>
+              <Text text="{messageId}"/>
+              <ObjectStatus
+                text="{status}"
+                state="{path: 'status', formatter: '.formatter.statusState'}"/>
+              <Text text="{senderComponent}"/>
+              <Text text="{receiverComponent}"/>
+              <Text text="{path: 'startedAt', formatter: '.formatter.formatDate'}"/>
+              <Text text="{durationMs}"/>
+              <Text text="{errorText}"/>
+            </cells>
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

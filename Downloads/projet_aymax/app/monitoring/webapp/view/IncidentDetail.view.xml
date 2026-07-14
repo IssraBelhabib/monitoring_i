@@ -1,0 +1,167 @@
+<mvc:View
+  controllerName="po.monitoring.controller.IncidentDetail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+
+  <Page
+    title="{i18n>incidentDetailTitle}"
+    showNavButton="true"
+    navButtonPress=".onNavBack"
+    busy="{detail>/busy}">
+    <headerContent>
+      <Button
+        text="{i18n>requestAI}"
+        icon="sap-icon://ai"
+        type="Emphasized"
+        visible="{detail>/canRequestAI}"
+        press=".onRequestAI"/>
+    </headerContent>
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Title text="{detail>/title}" level="H3" wrapping="true"/>
+        <Text text="{detail>/description}" wrapping="true" class="sapUiTinyMarginTop poKpiLabel"/>
+
+        <HBox wrap="Wrap" class="sapUiSmallMarginTop">
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="10rem">
+            <Label text="{i18n>colSeverity}"/>
+            <ObjectStatus
+              text="{detail>/severityLabel}"
+              state="{path: 'detail>/severity', formatter: '.formatter.severityState'}"/>
+          </VBox>
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="10rem">
+            <Label text="{i18n>colStatus}"/>
+            <ObjectStatus
+              text="{detail>/statusLabel}"
+              state="{path: 'detail>/status', formatter: '.formatter.statusState'}"/>
+          </VBox>
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="10rem">
+            <Label text="{i18n>colAssignee}"/>
+            <Text text="{= ${detail>/assignedTo} || ${i18n>unassigned} }"/>
+          </VBox>
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="10rem">
+            <Label text="{i18n>colSource}"/>
+            <Text text="{path: 'detail>/source', formatter: '.formatter.formatSource'}"/>
+          </VBox>
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="12rem">
+            <Label text="{i18n>colCreated}"/>
+            <Text text="{path: 'detail>/createdAt', formatter: '.formatter.formatDate'}"/>
+          </VBox>
+          <VBox class="sapUiTinyMarginEnd sapUiSmallMarginBottom" width="10rem">
+            <Label text="{i18n>colCreatedBy}"/>
+            <Text text="{detail>/createdBy}"/>
+          </VBox>
+        </HBox>
+      </VBox>
+
+      <Panel headerText="{i18n>activityTimeline}" class="sapUiSmallMargin">
+        <VBox class="sapUiSmallMargin">
+          <TextArea
+            id="commentArea"
+            value="{detail>/commentDraft}"
+            rows="3"
+            width="100%"
+            placeholder="{i18n>commentPlaceholder}"
+            enabled="{detail>/canComment}"/>
+          <HBox class="sapUiTinyMarginTop">
+            <Button
+              text="{i18n>addComment}"
+              icon="sap-icon://comment"
+              type="Emphasized"
+              enabled="{detail>/canComment}"
+              press=".onAddComment"/>
+          </HBox>
+        </VBox>
+        <List
+          items="{activity>/items}"
+          noDataText="{i18n>noActivities}"
+          showSeparators="Inner">
+          <CustomListItem>
+            <VBox class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+              <HBox justifyContent="SpaceBetween" alignItems="Center">
+                <HBox alignItems="Center">
+                  <core:Icon
+                    src="{path: 'activity>activityType', formatter: '.formatter.activityIcon'}"
+                    class="sapUiTinyMarginEnd"/>
+                  <ObjectStatus
+                    text="{path: 'activity>activityType', formatter: '.formatter.formatActivityType'}"
+                    state="{path: 'activity>activityType', formatter: '.formatter.activityState'}"/>
+                  <Text text="{activity>author}" class="sapUiTinyMarginBegin poKpiLabel"/>
+                </HBox>
+                <Text
+                  text="{path: 'activity>createdAt', formatter: '.formatter.formatRelativeTime'}"
+                  class="poKpiLabel"/>
+              </HBox>
+              <Text text="{activity>text}" wrapping="true" class="sapUiTinyMarginTop"/>
+            </VBox>
+          </CustomListItem>
+        </List>
+      </Panel>
+
+      <Panel headerText="{i18n>aiSuggestionTitle}" class="sapUiSmallMargin">
+        <List items="{sugg>/items}" noDataText="{i18n>noSuggestions}">
+          <CustomListItem>
+            <VBox class="sapUiSmallMargin poAiPanel">
+              <HBox alignItems="Center">
+                <core:Icon src="sap-icon://lightbulb" color="#f0ab00" class="sapUiTinyMarginEnd"/>
+                <ObjectStatus text="{sugg>confidenceLabel}" state="Success"/>
+                <Text text="{sugg>model}" class="sapUiTinyMarginBegin"/>
+              </HBox>
+              <Text text="{sugg>suggestedSolution}" wrapping="true" class="sapUiSmallMarginTop"/>
+              <HBox class="sapUiSmallMarginTop">
+                <Button
+                  text="{i18n>acceptSuggestion}"
+                  type="Emphasized"
+                  press=".onAcceptSuggestion"
+                  enabled="{= !${sugg>acceptedByUser} }"/>
+                <Button
+                  text="{i18n>viewMessage}"
+                  press=".onGoToMessage"
+                  visible="{detail>/hasMessage}"
+                  class="sapUiTinyMarginBegin"/>
+              </HBox>
+            </VBox>
+          </CustomListItem>
+        </List>
+      </Panel>
+
+      <Panel headerText="{i18n>relatedObjects}" class="sapUiSmallMargin">
+        <VBox class="sapUiSmallMargin">
+          <VBox visible="{detail>/hasMessage}" class="sapUiTinyMarginBottom">
+            <Label text="{i18n>colMessageId}"/>
+            <Link text="{i18n>viewMessage}" press=".onGoToMessage"/>
+          </VBox>
+          <VBox visible="{detail>/hasChannel}" class="sapUiTinyMarginBottom">
+            <Label text="{i18n>colChannelId}"/>
+            <Link text="{i18n>viewChannel}" press=".onGoToChannel"/>
+          </VBox>
+          <VBox visible="{detail>/hasCertificate}">
+            <Label text="{i18n>colAlias}"/>
+            <Link text="{i18n>viewCertificate}" press=".onGoToCertificate"/>
+          </VBox>
+        </VBox>
+      </Panel>
+    </content>
+    <footer>
+      <OverflowToolbar>
+        <ToolbarSpacer/>
+        <Button
+          text="{i18n>takeOwnership}"
+          icon="sap-icon://employee"
+          type="Ghost"
+          visible="{detail>/canTakeOwnership}"
+          press=".onTakeOwnership"/>
+        <Button
+          text="{i18n>reopenIncident}"
+          icon="sap-icon://restart"
+          visible="{detail>/canReopen}"
+          press=".onReopen"/>
+        <Button
+          text="{i18n>resolveIncident}"
+          type="Emphasized"
+          press=".onResolve"
+          enabled="{detail>/canResolve}"/>
+      </OverflowToolbar>
+    </footer>
+  </Page>
+</mvc:View>
